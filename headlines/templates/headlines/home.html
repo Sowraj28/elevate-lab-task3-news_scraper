@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>News Scraper</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <h1>📰 News Scraper</h1>
+            <p class="tagline">Your daily headlines in one place</p>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="container">
+        <h2>Latest BBC News Headlines</h2>
+        <div class="news-list">
+            {% for headline in headlines %}
+                <div class="news-card">
+                    <span class="number">{{ forloop.counter }}</span>
+                    <p>{{ headline }}</p>
+                </div>
+            {% empty %}
+                <p>No headlines found.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️ using Django + BeautifulSoup</p>
+    </footer>
+</body>
+</html>
